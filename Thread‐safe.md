@@ -47,7 +47,8 @@ Uso de la clase `Interlocked` para realizar operaciones indivisibles sobre varia
 - `Interlocked.Increment(ref x)`  
 - `Interlocked.CompareExchange(ref location, newValue, expectedValue)`  
 
-### 5. Async/Await y `Task`
+### 5. `Async/Await` y `Task`
+
 Aunque no evitan directamente los problemas de concurrencia, los patrones asincrónicos de .NET ayudan a gestionar la ejecución concurrente sin necesidad de crear y sincronizar hilos manualmente.  
 
 ---
