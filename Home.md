@@ -1,11 +1,18 @@
-# Temas pendientes
+## Temas pendientes
+
 - [Grafos](Grafos)
 
-# Grafos
+
+
+## Grafos
+
 - [Introducción](Grafos)
-## Librerías C#/.NET
+
+### Librerías C#/.NET
 - [Github - Houzkin - TreeStructures](Github-Houzkin-TreeStructures)
 
-# Programación Concurrente
+
+
+## Programación Concurrente
+
 - [Introducción](Programación-Concurrente)
-  - [Thread safe](Thread‐safe)
