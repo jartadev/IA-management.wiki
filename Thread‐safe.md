@@ -9,7 +9,9 @@ En otras palabras, garantiza que el acceso concurrente a un recurso compartido s
 ---
 
 ## Contexto
+
 El concepto de *thread-safe* se enmarca dentro de la **programación concurrente y paralela**, donde varios hilos o procesos acceden de forma simultánea a datos y recursos compartidos.  
+
 Si no se toman medidas adecuadas, pueden aparecer problemas como:
 - **Condiciones de carrera** (*race conditions*).  
 - **Deadlocks** (bloqueos mutuos).  
@@ -19,40 +21,44 @@ Si no se toman medidas adecuadas, pueden aparecer problemas como:
 
 ## Técnicas Comunes
 
-1. **Sincronización explícita**  
-   Uso de mecanismos provistos por .NET para proteger secciones críticas:  
-   - `lock` (azúcar sintáctico sobre `Monitor.Enter/Exit`)  
-   - `Mutex` para sincronización entre procesos  
-   - `Semaphore` y `SemaphoreSlim` para controlar el acceso concurrente a recursos limitados  
-   - `Monitor` para un mayor control sobre bloqueos y condiciones  
+### 1. Sincronización explícita
+
+Uso de mecanismos provistos por .NET para proteger secciones críticas:  
+- `lock` (azúcar sintáctico sobre `Monitor.Enter/Exit`)  
+- `Mutex` para sincronización entre procesos  
+- `Semaphore` y `SemaphoreSlim` para controlar el acceso concurrente a recursos limitados  
+- `Monitor` para un mayor control sobre bloqueos y condiciones  
 
 2. **Colecciones concurrentes**  
-   El espacio de nombres `System.Collections.Concurrent` ofrece estructuras de datos diseñadas para la concurrencia, por ejemplo:  
-   - `ConcurrentDictionary<TKey, TValue>`  
-   - `ConcurrentQueue<T>`  
-   - `ConcurrentBag<T>`  
-   - `BlockingCollection<T>`  
+
+El espacio de nombres `System.Collections.Concurrent` ofrece estructuras de datos diseñadas para la concurrencia, por ejemplo:  
+- `ConcurrentDictionary<TKey, TValue>`  
+- `ConcurrentQueue<T>`  
+- `ConcurrentBag<T>`  
+- `BlockingCollection<T>`  
 
 3. **Inmutabilidad**  
-   En .NET es común diseñar clases inmutables (campos `readonly`, sin setters públicos) para asegurar que los objetos puedan ser compartidos entre hilos sin riesgo de corrupción de estado.  
+
+En .NET es común diseñar clases inmutables (campos `readonly`, sin setters públicos) para asegurar que los objetos puedan ser compartidos entre hilos sin riesgo de corrupción de estado.  
 
 4. **Operaciones atómicas**  
-   Uso de la clase `Interlocked` para realizar operaciones indivisibles sobre variables compartidas, por ejemplo:  
-   - `Interlocked.Increment(ref x)`  
-   - `Interlocked.CompareExchange(ref location, newValue, expectedValue)`  
+
+Uso de la clase `Interlocked` para realizar operaciones indivisibles sobre variables compartidas, por ejemplo:  
+- `Interlocked.Increment(ref x)`  
+- `Interlocked.CompareExchange(ref location, newValue, expectedValue)`  
 
 5. **Async/Await y `Task`**  
-   Aunque no evitan directamente los problemas de concurrencia, los patrones asincrónicos de .NET ayudan a gestionar la ejecución concurrente sin necesidad de crear y sincronizar hilos manualmente.  
+Aunque no evitan directamente los problemas de concurrencia, los patrones asincrónicos de .NET ayudan a gestionar la ejecución concurrente sin necesidad de crear y sincronizar hilos manualmente.  
 
 ---
 
 ## Ejemplos
 
 - **No thread-safe**:  
-  `List<T>` en .NET no es seguro para entornos multihilo. Si varios hilos intentan modificar la lista de forma concurrente (por ejemplo, añadir y eliminar elementos), puede producirse corrupción de datos o excepciones.
+`List<T>` en .NET no es seguro para entornos multihilo. Si varios hilos intentan modificar la lista de forma concurrente (por ejemplo, añadir y eliminar elementos), puede producirse corrupción de datos o excepciones.
 
 - **Thread-safe**:  
-  `ConcurrentQueue<T>` en .NET, disponible en el espacio de nombres `System.Collections.Concurrent`, permite realizar operaciones de encolado y desencolado de manera segura desde múltiples hilos sin necesidad de sincronización manual adicional. 
+`ConcurrentQueue<T>` en .NET, disponible en el espacio de nombres `System.Collections.Concurrent`, permite realizar operaciones de encolado y desencolado de manera segura desde múltiples hilos sin necesidad de sincronización manual adicional. 
 
 ---
 
