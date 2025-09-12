@@ -4,8 +4,7 @@
 
 
 
-## Grafos
-
+## Programación con Grafos
 - [Introducción](Grafos)
 
 ### Librerías C#/.NET
