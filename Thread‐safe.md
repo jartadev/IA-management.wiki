@@ -29,7 +29,7 @@ Uso de mecanismos provistos por .NET para proteger secciones críticas:
 - `Semaphore` y `SemaphoreSlim` para controlar el acceso concurrente a recursos limitados  
 - `Monitor` para un mayor control sobre bloqueos y condiciones  
 
-2. **Colecciones concurrentes**  
+### 2. Colecciones concurrentes
 
 El espacio de nombres `System.Collections.Concurrent` ofrece estructuras de datos diseñadas para la concurrencia, por ejemplo:  
 - `ConcurrentDictionary<TKey, TValue>`  
@@ -37,17 +37,17 @@ El espacio de nombres `System.Collections.Concurrent` ofrece estructuras de dato
 - `ConcurrentBag<T>`  
 - `BlockingCollection<T>`  
 
-3. **Inmutabilidad**  
+### 3. Inmutabilidad
 
 En .NET es común diseñar clases inmutables (campos `readonly`, sin setters públicos) para asegurar que los objetos puedan ser compartidos entre hilos sin riesgo de corrupción de estado.  
 
-4. **Operaciones atómicas**  
+### 4. Operaciones atómicas
 
 Uso de la clase `Interlocked` para realizar operaciones indivisibles sobre variables compartidas, por ejemplo:  
 - `Interlocked.Increment(ref x)`  
 - `Interlocked.CompareExchange(ref location, newValue, expectedValue)`  
 
-5. **Async/Await y `Task`**  
+### 5. Async/Await y `Task`
 Aunque no evitan directamente los problemas de concurrencia, los patrones asincrónicos de .NET ayudan a gestionar la ejecución concurrente sin necesidad de crear y sincronizar hilos manualmente.  
 
 ---
