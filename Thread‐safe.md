@@ -49,10 +49,10 @@ Si no se toman medidas adecuadas, pueden aparecer problemas como:
 ## Ejemplos
 
 - **No thread-safe**:  
-  `ArrayList` en Java, si varios hilos lo modifican a la vez sin sincronización.  
+  `List<T>` en .NET no es seguro para entornos multihilo. Si varios hilos intentan modificar la lista de forma concurrente (por ejemplo, añadir y eliminar elementos), puede producirse corrupción de datos o excepciones.
 
 - **Thread-safe**:  
-  `ConcurrentLinkedQueue` en Java, que permite inserciones y extracciones concurrentes sin intervención adicional del programador.  
+  `ConcurrentQueue<T>` en .NET, disponible en el espacio de nombres `System.Collections.Concurrent`, permite realizar operaciones de encolado y desencolado de manera segura desde múltiples hilos sin necesidad de sincronización manual adicional. 
 
 ---
 
