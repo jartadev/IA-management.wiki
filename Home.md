@@ -1,4 +1,4 @@
 # Wiki
 
-- [Temas pendientes](Temas-pendientes)
-- [Programación Concurrente](Programación-Concurrente)
+### [Temas pendientes](Temas-pendientes)
+### [Programación Concurrente](Programación-Concurrente)
