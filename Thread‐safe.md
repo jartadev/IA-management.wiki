@@ -54,10 +54,10 @@ Aunque no evitan directamente los problemas de concurrencia, los patrones asincr
 
 ## Ejemplos
 
-### No thread-safe
+### - No thread-safe
 `List<T>` en .NET no es seguro para entornos multihilo. Si varios hilos intentan modificar la lista de forma concurrente (por ejemplo, añadir y eliminar elementos), puede producirse corrupción de datos o excepciones.
 
-### Thread-safe
+### - Thread-safe
 `ConcurrentQueue<T>` en .NET, disponible en el espacio de nombres `System.Collections.Concurrent`, permite realizar operaciones de encolado y desencolado de manera segura desde múltiples hilos sin necesidad de sincronización manual adicional. 
 
 ---
