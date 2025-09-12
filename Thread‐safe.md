@@ -17,7 +17,7 @@ Si no se toman medidas adecuadas, pueden aparecer problemas como:
 
 ---
 
-## Técnicas comunes para lograr *thread-safety* en .NET
+## Técnicas Comunes
 
 1. **Sincronización explícita**  
    Uso de mecanismos provistos por .NET para proteger secciones críticas:  
