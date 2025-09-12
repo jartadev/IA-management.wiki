@@ -1,7 +1,6 @@
 ## Definición
 
-El concepto *thread-safe* es fundamental dentro de la programación concurrente:  
-permite construir sistemas que aprovechen la ejecución paralela sin sacrificar la integridad de los datos ni la estabilidad de la aplicación.
+El concepto *thread-safe* es fundamental dentro de la [Programación Concurrente](Programación-Concurrente): permite construir sistemas que aprovechen la ejecución paralela sin sacrificar la integridad de los datos ni la estabilidad de la aplicación.
 
 Un componente o bloque de código es **thread-safe** cuando puede ser ejecutado de forma segura por múltiples hilos (*threads*) al mismo tiempo sin producir errores, resultados inconsistentes o corrupción de datos.  
 
