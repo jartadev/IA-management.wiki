@@ -17,19 +17,32 @@ Si no se toman medidas adecuadas, pueden aparecer problemas como:
 
 ---
 
-## Técnicas comunes para lograr *thread-safety*
+## Técnicas comunes para lograr *thread-safety* en .NET
 
 1. **Sincronización explícita**  
-   Uso de mecanismos como *mutex*, *locks*, y *semaphores* para controlar el acceso a secciones críticas.
+   Uso de mecanismos provistos por .NET para proteger secciones críticas:  
+   - `lock` (azúcar sintáctico sobre `Monitor.Enter/Exit`)  
+   - `Mutex` para sincronización entre procesos  
+   - `Semaphore` y `SemaphoreSlim` para controlar el acceso concurrente a recursos limitados  
+   - `Monitor` para un mayor control sobre bloqueos y condiciones  
 
-2. **Estructuras concurrentes**  
-   Librerías o colecciones diseñadas para el acceso concurrente (ejemplo: `ConcurrentHashMap` en Java).
+2. **Colecciones concurrentes**  
+   El espacio de nombres `System.Collections.Concurrent` ofrece estructuras de datos diseñadas para la concurrencia, por ejemplo:  
+   - `ConcurrentDictionary<TKey, TValue>`  
+   - `ConcurrentQueue<T>`  
+   - `ConcurrentBag<T>`  
+   - `BlockingCollection<T>`  
 
 3. **Inmutabilidad**  
-   Objetos cuyo estado no cambia, por lo que pueden ser compartidos entre hilos sin riesgo.
+   En .NET es común diseñar clases inmutables (campos `readonly`, sin setters públicos) para asegurar que los objetos puedan ser compartidos entre hilos sin riesgo de corrupción de estado.  
 
 4. **Operaciones atómicas**  
-   Uso de primitivas que garantizan que una operación se ejecute de manera indivisible (ejemplo: `AtomicInteger`).
+   Uso de la clase `Interlocked` para realizar operaciones indivisibles sobre variables compartidas, por ejemplo:  
+   - `Interlocked.Increment(ref x)`  
+   - `Interlocked.CompareExchange(ref location, newValue, expectedValue)`  
+
+5. **Async/Await y `Task`**  
+   Aunque no evitan directamente los problemas de concurrencia, los patrones asincrónicos de .NET ayudan a gestionar la ejecución concurrente sin necesidad de crear y sincronizar hilos manualmente.  
 
 ---
 
