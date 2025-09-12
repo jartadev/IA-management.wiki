@@ -53,6 +53,7 @@ Su objetivo principal es **optimizar el uso de recursos** y **responder mejor a 
 
 ---
 
-## Relación con *Thread-safe*
-Un componente es **thread-safe** cuando puede usarse de forma segura en un contexto concurrente, sin riesgo de corrupción de datos ni resultados inconsistentes.  
-La programación concurrente suele exigir el diseño de estructuras thread-safe o el uso de sincronización explícita.
+## Temas Relacionados
+
+- Thread-safe
+- Sincronización explícita
