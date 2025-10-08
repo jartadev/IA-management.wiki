@@ -11,6 +11,7 @@
 - [Playwright](MCP-Playwright)
 - [Memory](MCP-Memory)
 - [Context7](MCP-Context7)
+- [Chrome DevTools](MCP-Chrome-DevTools)
 
 ### CLI's
 - [Claude Code](Claude-Code)
@@ -26,3 +27,4 @@
 ## Programación Concurrente
 
 - [Introducción](Programación-Concurrente)
+- [RabbitMQ](RabbitMQ)
